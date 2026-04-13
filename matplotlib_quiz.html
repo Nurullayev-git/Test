@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matplotlib Quiz | Qadamova Zulayho</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --plum: #2D0A4E;
+    --violet: #5B21B6;
+    --lavender: #7C3AED;
+    --orchid: #A855F7;
+    --lilac: #C084FC;
+    --blush: #E9D5FF;
+    --frost: #F5F0FF;
+    --gold: #F59E0B;
+    --emerald: #10B981;
+    --rose: #F43F5E;
+    --ink: #1A0533;
+    --mist: #F8F4FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background */
+  .bg-anim {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 20% 20%, #3b0764 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, #1e1b4b 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, #0f0a1a 0%, transparent 70%);
+  }
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 500px; height: 500px; background: var(--violet); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: var(--orchid); bottom: -100px; right: -100px; animation-delay: -4s; }
+  .orb3 { width: 300px; height: 300px; background: #1d4ed8; top: 40%; left: 40%; animation-delay: -8s; }
+  @keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(40px,40px) scale(1.1)} }
+
+  /* Grid overlay */
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--orchid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--orchid) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .container { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+  /* ===== PANELS ===== */
+  .panel {
+    width: 100%; max-width: 720px;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 28px;
+    padding: 48px 52px;
+    box-shadow: 0 0 80px rgba(124,58,237,0.15), 0 32px 64px rgba(0,0,0,0.4);
+    animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ===== LANG SELECT ===== */
+  #langPanel { text-align: center; }
+  .lang-logo { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--lilac); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+  .lang-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 8px; }
+  .lang-sub { color: var(--lilac); font-size: 15px; margin-bottom: 40px; }
+  .lang-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+  .lang-btn {
+    padding: 22px 16px; border-radius: 18px; border: 2px solid rgba(168,85,247,0.3);
+    background: rgba(91,33,182,0.15); cursor: pointer; transition: all .3s;
+    color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    border-color: var(--orchid); background: rgba(168,85,247,0.25);
+    transform: translateY(-3px); box-shadow: 0 12px 30px rgba(168,85,247,0.3);
+  }
+  .lang-flag { font-size: 32px; }
+  .lang-name { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--lilac); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--violet), var(--orchid));
+    color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0.5px;
+    transition: all .3s; box-shadow: 0 8px 32px rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(124,58,237,0.55); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ===== REGISTER ===== */
+  #regPanel { text-align: center; }
+  .reg-icon { font-size: 52px; margin-bottom: 16px; }
+  .reg-title { font-family: 'Playfair Display', serif; font-size: 32px; color: #fff; margin-bottom: 8px; }
+  .reg-sub { color: var(--lilac); font-size: 14px; margin-bottom: 36px; }
+  .form-group { margin-bottom: 20px; text-align: left; }
+  .form-label { display: block; color: var(--lilac); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .form-input {
+    width: 100%; padding: 14px 18px; border-radius: 14px;
+    border: 2px solid rgba(168,85,247,0.25);
+    background: rgba(91,33,182,0.1); color: #fff; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; transition: all .3s; outline: none;
+  }
+  .form-input:focus { border-color: var(--orchid); background: rgba(168,85,247,0.12); box-shadow: 0 0 0 4px rgba(168,85,247,0.15); }
+  .form-input::placeholder { color: rgba(192,132,252,0.4); }
+
+  /* ===== QUIZ ===== */
+  #quizPanel { padding: 36px 48px; }
+
+  /* Header */
+  .quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .quiz-meta { display: flex; flex-direction: column; }
+  .quiz-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--lilac); }
+  .quiz-counter { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #fff; }
+
+  /* Timer */
+  .timer-wrap { display: flex; flex-direction: column; align-items: center; }
+  .timer-ring { position: relative; width: 68px; height: 68px; }
+  .timer-ring svg { transform: rotate(-90deg); }
+  .timer-ring circle { fill: none; stroke-width: 5; }
+  .timer-track { stroke: rgba(168,85,247,0.2); }
+  .timer-fill { stroke: var(--orchid); stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke .5s; }
+  .timer-num {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff;
+  }
+  .timer-urgent .timer-fill { stroke: var(--rose); }
+  .timer-urgent .timer-num { color: var(--rose); animation: pulse .5s ease-in-out infinite alternate; }
+  @keyframes pulse { from{opacity:1} to{opacity:0.5} }
+
+  /* Progress */
+  .progress-bar-wrap { margin-bottom: 32px; }
+  .progress-bar-track { height: 6px; background: rgba(168,85,247,0.15); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--violet), var(--orchid)); border-radius: 99px; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  .progress-dots { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .p-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(168,85,247,0.2); transition: all .3s; }
+  .p-dot.done { background: var(--orchid); }
+  .p-dot.active { background: #fff; box-shadow: 0 0 8px var(--orchid); }
+
+  /* Question */
+  .question-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orchid); margin-bottom: 12px; }
+  .question-text { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; line-height: 1.5; margin-bottom: 28px; }
+
+  /* Options */
+  .options-grid { display: grid; gap: 12px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; border-radius: 16px; border: 2px solid rgba(168,85,247,0.2);
+    background: rgba(91,33,182,0.08); cursor: pointer; transition: all .25s;
+    text-align: left; width: 100%;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: rgba(168,85,247,0.5); background: rgba(168,85,247,0.12);
+    transform: translateX(4px);
+  }
+  .option-letter {
+    min-width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(168,85,247,0.15); display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--lilac);
+    transition: all .25s;
+  }
+  .option-text { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.4; }
+  .option-btn.correct { border-color: var(--emerald); background: rgba(16,185,129,0.12); }
+  .option-btn.correct .option-letter { background: var(--emerald); color: #fff; }
+  .option-btn.wrong { border-color: var(--rose); background: rgba(244,63,94,0.12); }
+  .option-btn.wrong .option-letter { background: var(--rose); color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  /* Explanation */
+  .explanation-box {
+    margin-top: 20px; padding: 16px 20px; border-radius: 14px;
+    background: rgba(91,33,182,0.15); border-left: 4px solid var(--orchid);
+    animation: fadeUp .4s ease both;
+  }
+  .explanation-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orchid); margin-bottom: 6px; }
+  .explanation-text { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.6; }
+
+  /* Next button */
+  .quiz-footer { margin-top: 28px; display: flex; justify-content: flex-end; }
+
+  /* Score badge */
+  .score-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 16px; border-radius: 99px;
+    background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3);
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--lilac);
+  }
+
+  /* ===== RESULTS ===== */
+  #resultPanel { text-align: center; }
+  .result-emoji { font-size: 64px; margin-bottom: 16px; display: block; animation: bounceIn .6s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes bounceIn { from{transform:scale(0)} to{transform:scale(1)} }
+  .result-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #fff; margin-bottom: 8px; }
+  .result-sub { color: var(--lilac); font-size: 15px; margin-bottom: 36px; }
+  .score-ring { width: 160px; height: 160px; position: relative; margin: 0 auto 32px; }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle { fill: none; stroke-width: 12; }
+  .score-track { stroke: rgba(168,85,247,0.15); }
+  .score-fill { stroke: url(#scoreGrad); stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1); }
+  .score-inner {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; color: #fff; }
+  .score-max { color: var(--lilac); font-size: 16px; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card {
+    padding: 20px 16px; border-radius: 18px;
+    background: rgba(91,33,182,0.1); border: 1px solid rgba(168,85,247,0.2);
+  }
+  .stat-icon { font-size: 24px; margin-bottom: 8px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; font-weight: 700; }
+  .stat-label { font-size: 12px; color: var(--lilac); margin-top: 2px; }
+
+  .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-outline {
+    padding: 14px 28px; border-radius: 50px; border: 2px solid rgba(168,85,247,0.4);
+    background: transparent; color: var(--lilac); font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .3s; display: flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--orchid); color: #fff; background: rgba(168,85,247,0.1); }
+
+  /* ===== CERTIFICATE ===== */
+  #certOverlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,2,20,0.92); backdrop-filter: blur(20px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none; transition: opacity .4s;
+  }
+  #certOverlay.show { opacity: 1; pointer-events: all; }
+  .cert-modal { width: 100%; max-width: 860px; max-height: 95vh; overflow-y: auto; }
+
+  #certificate {
+    background: linear-gradient(135deg, #1a0533 0%, #0f0421 40%, #1a0533 100%);
+    border: 2px solid rgba(168,85,247,0.4);
+    border-radius: 24px; padding: 52px 60px; position: relative; overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cert-corner {
+    position: absolute; width: 120px; height: 120px;
+    border: 2px solid rgba(168,85,247,0.2);
+  }
+  .cert-corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+  .cert-corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+  .cert-corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+  .cert-corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+  .cert-watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 200px; opacity: 0.025; color: var(--orchid); font-family: 'Playfair Display', serif;
+    pointer-events: none; white-space: nowrap;
+  }
+
+  .cert-header { text-align: center; margin-bottom: 36px; position: relative; }
+  .cert-issuer { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--orchid); margin-bottom: 12px; }
+  .cert-main-title { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: #fff; line-height: 1.1; }
+  .cert-subtitle { font-size: 13px; color: var(--lilac); letter-spacing: 2px; margin-top: 8px; }
+
+  .cert-divider { display: flex; align-items: center; gap: 16px; margin: 24px 0; }
+  .cert-divider::before, .cert-divider::after { content:''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), transparent); }
+  .cert-star { color: var(--gold); font-size: 18px; }
+
+  .cert-body { text-align: center; margin-bottom: 32px; }
+  .cert-presents { font-size: 14px; color: var(--lilac); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .cert-name { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--orchid); margin-bottom: 16px; font-style: italic; }
+  .cert-desc { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; max-width: 480px; margin: 0 auto; }
+  .cert-subject { color: var(--lilac); font-weight: 600; }
+
+  .cert-score-row { display: flex; justify-content: center; gap: 40px; margin: 32px 0; }
+  .cert-score-item { text-align: center; }
+  .cert-score-val { font-family: 'Playfair Display', serif; font-size: 36px; color: #fff; font-weight: 700; }
+  .cert-score-lbl { font-size: 11px; color: var(--lilac); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  .cert-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; margin-top: 32px; }
+  .cert-sign { text-align: center; }
+  .cert-sign-line { height: 1px; background: rgba(168,85,247,0.3); margin-bottom: 8px; }
+  .cert-sign-name { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--lilac); font-style: italic; }
+  .cert-sign-role { font-size: 11px; color: rgba(168,85,247,0.5); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  #qrcode { display: flex; justify-content: center; }
+  #qrcode canvas, #qrcode img { border-radius: 10px; padding: 8px; background: #fff; }
+
+  .cert-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(168,85,247,0.6); margin-top: 4px; }
+
+  .cert-close-row { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  .fw { width: 100%; }
+
+  /* Responsive */
+  @media(max-width:600px) {
+    .panel { padding: 28px 24px; }
+    .quiz-header { flex-wrap: wrap; gap: 12px; }
+    .stats-row { grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .cert-footer { grid-template-columns: 1fr; }
+    #certificate { padding: 32px 24px; }
+    .cert-main-title { font-size: 28px; }
+    .cert-name { font-size: 26px; }
+    .lang-grid { grid-template-columns: repeat(3,1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-anim"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="grid-overlay"></div>
+
+<div class="container">
+
+  <!-- LANGUAGE PANEL -->
+  <div class="panel" id="langPanel">
+    <div class="lang-logo">✦ Interactive Quiz ✦</div>
+    <div class="lang-title">Matplotlib<br>Plotlar Testi</div>
+    <div class="lang-sub">Tilni tanlang / Select language / Выберите язык</div>
+    <div class="lang-grid">
+      <button class="lang-btn active" onclick="selectLang('uz',this)">
+        <span class="lang-flag">🇺🇿</span>
+        <span class="lang-name">O'zbek</span>
+      </button>
+      <button class="lang-btn" onclick="selectLang('en',this)">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-name">English</span>
+      </button>
+      <button class="lang-btn" onclick="selectLang('ru',this)">
+        <span class="lang-flag">🇷🇺</span>
+        <span class="lang-name">Русский</span>
+      </button>
+    </div>
+    <button class="btn-primary fw" onclick="goToRegister()">
+      <span>Davom etish</span> <span>→</span>
+    </button>
+  </div>
+
+  <!-- REGISTER PANEL -->
+  <div class="panel hidden" id="regPanel">
+    <div class="reg-icon">📋</div>
+    <div class="reg-title" id="regTitle">Ro'yxatdan o'tish</div>
+    <div class="reg-sub" id="regSub">Ma'lumotlaringizni kiriting</div>
+    <div class="form-group">
+      <label class="form-label" id="regNameLabel">To'liq ism</label>
+      <input class="form-input" id="regName" type="text" placeholder="Ism Familiya">
+    </div>
+    <div class="form-group">
+      <label class="form-label" id="regGroupLabel">Guruh</label>
+      <input class="form-input" id="regGroup" type="text" placeholder="Guruhingiz nomi">
+    </div>
+    <div class="form-group">
+      <label class="form-label" id="regEmailLabel">E-mail (ixtiyoriy)</label>
+      <input class="form-input" id="regEmail" type="email" placeholder="email@example.com">
+    </div>
+    <button class="btn-primary fw" onclick="startQuiz()" id="startBtn">
+      <span id="startBtnText">Testni boshlash</span> <span>🚀</span>
+    </button>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div class="panel hidden" id="quizPanel">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <span class="quiz-label" id="questionLabel">Savol</span>
+        <span class="quiz-counter"><span id="qNum">1</span>/10</span>
+      </div>
+      <div class="score-badge">⭐ <span id="liveScore">0</span></div>
+      <div class="timer-wrap">
+        <div class="timer-ring" id="timerRing">
+          <svg width="68" height="68" viewBox="0 0 68 68">
+            <circle class="timer-track" cx="34" cy="34" r="29"/>
+            <circle class="timer-fill" id="timerArc" cx="34" cy="34" r="29" stroke-dasharray="182.2" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-num" id="timerNum">30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar" style="width:10%"></div>
+      </div>
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+
+    <div class="question-tag" id="questionTag">SAVOL 01</div>
+    <div class="question-text" id="questionText"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="explanation-box hidden" id="explanationBox">
+      <div class="explanation-label" id="explanationLabel">Izoh</div>
+      <div class="explanation-text" id="explanationText"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn-primary hidden" id="nextBtn" onclick="nextQuestion()">
+        <span id="nextBtnText">Keyingisi</span> <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT PANEL -->
+  <div class="panel hidden" id="resultPanel">
+    <span class="result-emoji" id="resultEmoji">🎉</span>
+    <div class="result-title" id="resultTitle">Test yakunlandi!</div>
+    <div class="result-sub" id="resultSub">Natijangiz:</div>
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7C3AED"/>
+            <stop offset="100%" stop-color="#A855F7"/>
+          </linearGradient>
+        </defs>
+        <circle class="score-track" cx="80" cy="80" r="68"/>
+        <circle class="score-fill" id="scoreArc" cx="80" cy="80" r="68" stroke-dasharray="427.3" stroke-dashoffset="427.3"/>
+      </svg>
+      <div class="score-inner">
+        <span class="score-num" id="scoreNum">0</span>
+        <span class="score-max">/10</span>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-label" id="statCorrectLbl">To'g'ri</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-label" id="statWrongLbl">Xato</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-num" id="statTime">0s</div>
+        <div class="stat-label" id="statTimeLbl">Vaqt</div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-outline" onclick="showCertificate()" id="certBtn">🏆 <span id="certBtnText">Sertifikat</span></button>
+      <button class="btn-outline" onclick="restartQuiz()" id="restartBtn">🔄 <span id="restartBtnText">Qayta boshlash</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE OVERLAY -->
+<div id="certOverlay">
+  <div class="cert-modal">
+    <div id="certificate">
+      <div class="cert-corner tl"></div>
+      <div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div>
+      <div class="cert-corner br"></div>
+      <div class="cert-watermark">✦</div>
+
+      <div class="cert-header">
+        <div class="cert-issuer" id="certIssuerText">O'zbekiston Respublikasi | 2-kurs talabalari uchun</div>
+        <div class="cert-main-title" id="certMainTitle">MUVAFFAQIYAT<br>SERTIFIKATI</div>
+        <div class="cert-subtitle" id="certSubtitleText">CERTIFICATE OF ACHIEVEMENT</div>
+      </div>
+
+      <div class="cert-divider"><span class="cert-star">✦</span><span class="cert-star">✦</span><span class="cert-star">✦</span></div>
+
+      <div class="cert-body">
+        <div class="cert-presents" id="certPresentsText">taqdim etiladi</div>
+        <div class="cert-name" id="certStudentName">Talaba Ismi</div>
+        <div class="cert-desc" id="certDescText">
+          ushbu sertifikat <span class="cert-subject">«Matplotlibda plotlar bilan ishlash»</span>
+          mavzusidagi interaktiv testni muvaffaqiyatli yakunlaganligini tasdiqlanadi.
+        </div>
+      </div>
+
+      <div class="cert-score-row">
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certScoreVal">0/10</div>
+          <div class="cert-score-lbl" id="certScoreLbl">Ball</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certPctVal">0%</div>
+          <div class="cert-score-lbl" id="certPctLbl">Foiz</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certGradeVal">A</div>
+          <div class="cert-score-lbl" id="certGradeLbl">Baho</div>
+        </div>
+      </div>
+
+      <div class="cert-divider"><span class="cert-star">✦</span><span class="cert-star">✦</span><span class="cert-star">✦</span></div>
+
+      <div class="cert-footer">
+        <div class="cert-sign">
+          <div class="cert-sign-line"></div>
+          <div class="cert-sign-name">Qadamova Zulayho</div>
+          <div class="cert-sign-role" id="certRoleText">O'qituvchi | Muallif</div>
+          <div class="cert-date" id="certDateText"></div>
+        </div>
+        <div id="qrcode"></div>
+        <div class="cert-sign">
+          <div class="cert-sign-line"></div>
+          <div class="cert-sign-name" id="certStudentSign">Talaba</div>
+          <div class="cert-sign-role" id="certGroupText">Guruh</div>
+          <div class="cert-date" id="certIdText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-close-row">
+      <button class="btn-primary" onclick="downloadCert()">⬇️ <span id="downloadBtnText">Yuklab olish</span></button>
+      <button class="btn-outline" onclick="closeCert()">✕ <span id="closeBtnText">Yopish</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+  uz: {
+    langContinue: "Davom etish →",
+    regTitle: "Ro'yxatdan o'tish",
+    regSub: "Ma'lumotlaringizni kiriting",
+    regNameLabel: "To'liq ism",
+    regGroupLabel: "Guruh",
+    regEmailLabel: "E-mail (ixtiyoriy)",
+    regNamePh: "Ism Familiya",
+    regGroupPh: "Guruhingiz nomi",
+    startBtnText: "Testni boshlash",
+    questionLabel: "Savol",
+    explanationLabel: "Izoh",
+    nextBtnText: "Keyingisi",
+    finishBtnText: "Yakunlash",
+    resultTitle: "Test yakunlandi!",
+    resultSub: "Natijangiz:",
+    statCorrectLbl: "To'g'ri",
+    statWrongLbl: "Xato",
+    statTimeLbl: "Vaqt",
+    certBtnText: "Sertifikat",
+    restartBtnText: "Qayta boshlash",
+    certIssuerText: "O'zbekiston Respublikasi | 2-kurs talabalari uchun",
+    certMainTitle: "MUVAFFAQIYAT\nSERTIFIKATI",
+    certSubtitleText: "CERTIFICATE OF ACHIEVEMENT",
+    certPresentsText: "taqdim etiladi",
+    certDescText: (subj) => `ushbu sertifikat <span class="cert-subject">«${subj}»</span> mavzusidagi interaktiv testni muvaffaqiyatli yakunlaganligini tasdiqlanadi.`,
+    certScoreLbl: "Ball",
+    certPctLbl: "Foiz",
+    certGradeLbl: "Baho",
+    certRoleText: "O'qituvchi | Muallif",
+    downloadBtnText: "Yuklab olish",
+    closeBtnText: "Yopish",
+    timeoutMsg: "Vaqt tugadi!",
+    quizTitle: "Matplotlibda plotlar bilan ishlash",
+  },
+  en: {
+    langContinue: "Continue →",
+    regTitle: "Registration",
+    regSub: "Enter your details",
+    regNameLabel: "Full Name",
+    regGroupLabel: "Group",
+    regEmailLabel: "E-mail (optional)",
+    regNamePh: "First Last Name",
+    regGroupPh: "Your group name",
+    startBtnText: "Start Quiz",
+    questionLabel: "Question",
+    explanationLabel: "Explanation",
+    nextBtnText: "Next",
+    finishBtnText: "Finish",
+    resultTitle: "Quiz Completed!",
+    resultSub: "Your result:",
+    statCorrectLbl: "Correct",
+    statWrongLbl: "Wrong",
+    statTimeLbl: "Time",
+    certBtnText: "Certificate",
+    restartBtnText: "Restart",
+    certIssuerText: "Republic of Uzbekistan | For 2nd Year Students",
+    certMainTitle: "CERTIFICATE\nOF ACHIEVEMENT",
+    certSubtitleText: "MUVAFFAQIYAT SERTIFIKATI",
+    certPresentsText: "is hereby presented to",
+    certDescText: (subj) => `This certificate confirms the successful completion of the interactive quiz on <span class="cert-subject">«${subj}»</span>.`,
+    certScoreLbl: "Score",
+    certPctLbl: "Percent",
+    certGradeLbl: "Grade",
+    certRoleText: "Instructor | Author",
+    downloadBtnText: "Download",
+    closeBtnText: "Close",
+    timeoutMsg: "Time's up!",
+    quizTitle: "Working with Plots in Matplotlib",
+  },
+  ru: {
+    langContinue: "Продолжить →",
+    regTitle: "Регистрация",
+    regSub: "Введите ваши данные",
+    regNameLabel: "Полное имя",
+    regGroupLabel: "Группа",
+    regEmailLabel: "E-mail (необязательно)",
+    regNamePh: "Имя Фамилия",
+    regGroupPh: "Название вашей группы",
+    startBtnText: "Начать тест",
+    questionLabel: "Вопрос",
+    explanationLabel: "Объяснение",
+    nextBtnText: "Следующий",
+    finishBtnText: "Завершить",
+    resultTitle: "Тест завершён!",
+    resultSub: "Ваш результат:",
+    statCorrectLbl: "Верно",
+    statWrongLbl: "Неверно",
+    statTimeLbl: "Время",
+    certBtnText: "Сертификат",
+    restartBtnText: "Начать заново",
+    certIssuerText: "Республика Узбекистан | Для студентов 2-го курса",
+    certMainTitle: "СЕРТИФИКАТ\nДОСТИЖЕНИЯ",
+    certSubtitleText: "CERTIFICATE OF ACHIEVEMENT",
+    certPresentsText: "вручается",
+    certDescText: (subj) => `Данный сертификат подтверждает успешное прохождение интерактивного теста по теме <span class="cert-subject">«${subj}»</span>.`,
+    certScoreLbl: "Балл",
+    certPctLbl: "Процент",
+    certGradeLbl: "Оценка",
+    certRoleText: "Преподаватель | Автор",
+    downloadBtnText: "Скачать",
+    closeBtnText: "Закрыть",
+    timeoutMsg: "Время вышло!",
+    quizTitle: "Работа с графиками в Matplotlib",
+  }
+};
+
+// ===== QUESTIONS =====
+const QUESTIONS = {
+  uz: [
+    {
+      q: "Matplotlibni import qilishning standart usuli qaysi?",
+      opts: ["import matplotlib","import matplotlib.pyplot as plt","from matplotlib import *","import plt from matplotlib"],
+      ans: 1,
+      exp: "Matplotlib kutubxonasini import qilishning eng keng tarqalgan va tavsiya etilgan usuli — import matplotlib.pyplot as plt. Bu plt nomli qisqartma nom orqali barcha funksiyalarga qulay murojaat imkonini beradi."
+    },
+    {
+      q: "Chiziqli grafik chizish uchun qaysi funksiya ishlatiladi?",
+      opts: ["plt.bar()","plt.scatter()","plt.plot()","plt.hist()"],
+      ans: 2,
+      exp: "plt.plot() funksiyasi chiziqli grafiklarni chizish uchun ishlatiladi. U ikki o'q bo'ylab ma'lumotlarni ulaydi."
+    },
+    {
+      q: "Grafikni ekranda ko'rsatish uchun qaysi buyruq kerak?",
+      opts: ["plt.render()","plt.display()","plt.show()","plt.draw()"],
+      ans: 2,
+      exp: "plt.show() funksiyasi joriy oynada barcha yaratilgan grafiklarni ekranga chiqaradi. Jupyter Notebook da bu funksiyasiz ham ko'rsatilishi mumkin."
+    },
+    {
+      q: "X o'qi uchun yorliq (label) qo'shish uchun ishlatiladi:",
+      opts: ["plt.label_x()","plt.xlabel()","plt.set_x()","plt.axis_label('x')"],
+      ans: 1,
+      exp: "plt.xlabel() funksiyasi x o'qiga matn yorliq qo'yish uchun ishlatiladi. Analogik holda plt.ylabel() y o'qi uchun ishlatiladi."
+    },
+    {
+      q: "Grafik sarlavhasini qo'shish uchun to'g'ri buyruq:",
+      opts: ["plt.head()","plt.title()","plt.name()","plt.caption()"],
+      ans: 1,
+      exp: "plt.title() funksiyasi grafikga yuqoridan sarlavha matnini qo'shadi. Shrift o'lchami va rangi kabi parametrlarni ham sozlash mumkin."
+    },
+    {
+      q: "Ustunli diagramma chizish uchun qaysi funksiya ishlatiladi?",
+      opts: ["plt.plot()","plt.pie()","plt.bar()","plt.line()"],
+      ans: 2,
+      exp: "plt.bar() funksiyasi gorizontal bo'lmagan (vertikal) ustunli diagramma chizadi. Gorizontal uchun plt.barh() ishlatiladi."
+    },
+    {
+      q: "Scatter plot (tarqoq grafik) yaratish uchun to'g'ri funksiya:",
+      opts: ["plt.scatter()","plt.dots()","plt.point()","plt.spot()"],
+      ans: 0,
+      exp: "plt.scatter() funksiyasi ikkita o'zgaruvchi o'rtasidagi munosabatni nuqtalar orqali ko'rsatuvchi tarqoq grafik yaratadi."
+    },
+    {
+      q: "Grafikni fayl sifatida saqlash uchun ishlatiladi:",
+      opts: ["plt.save()","plt.export()","plt.savefig()","plt.write()"],
+      ans: 2,
+      exp: "plt.savefig('fayl.png') funksiyasi grafikni PNG, PDF, SVG va boshqa formatlarda faylga saqlaydi. show() dan oldin chaqirilishi kerak."
+    },
+    {
+      q: "Bitta oynada bir nechta grafik chizish uchun qaysi usul ishlatiladi?",
+      opts: ["plt.subplot()","plt.multiplot()","plt.grid_plot()","plt.many()"],
+      ans: 0,
+      exp: "plt.subplot(rows, cols, index) funksiyasi oynani bir nechta bo'laklarga ajratib, har birida alohida grafik chizish imkonini beradi."
+    },
+    {
+      q: "Grafikda izoh (legend) qo'shish uchun nima ishlatiladi?",
+      opts: ["plt.info()","plt.key()","plt.legend()","plt.label()"],
+      ans: 2,
+      exp: "plt.legend() funksiyasi grafikdagi chiziqlar yoki elementlarning nomlarini ko'rsatuvchi izoh qutisini qo'shadi. label parametri bilan birgalikda ishlatiladi."
+    }
+  ],
+  en: [
+    {
+      q: "What is the standard way to import Matplotlib?",
+      opts: ["import matplotlib","import matplotlib.pyplot as plt","from matplotlib import *","import plt from matplotlib"],
+      ans: 1,
+      exp: "The most common and recommended way to import Matplotlib is: import matplotlib.pyplot as plt. This gives you convenient access to all functions via the alias plt."
+    },
+    {
+      q: "Which function is used to draw a line chart?",
+      opts: ["plt.bar()","plt.scatter()","plt.plot()","plt.hist()"],
+      ans: 2,
+      exp: "plt.plot() is used to draw line charts. It connects data points along both axes with a line."
+    },
+    {
+      q: "Which command is needed to display the graph on screen?",
+      opts: ["plt.render()","plt.display()","plt.show()","plt.draw()"],
+      ans: 2,
+      exp: "plt.show() renders all created plots in the current figure window. In Jupyter Notebook, plots may display without it."
+    },
+    {
+      q: "To add a label to the X axis, use:",
+      opts: ["plt.label_x()","plt.xlabel()","plt.set_x()","plt.axis_label('x')"],
+      ans: 1,
+      exp: "plt.xlabel() adds a text label to the x-axis. Analogously, plt.ylabel() is used for the y-axis."
+    },
+    {
+      q: "The correct command to add a title to a graph:",
+      opts: ["plt.head()","plt.title()","plt.name()","plt.caption()"],
+      ans: 1,
+      exp: "plt.title() adds a title text at the top of the graph. Parameters like fontsize and color can also be customized."
+    },
+    {
+      q: "Which function is used to draw a bar chart?",
+      opts: ["plt.plot()","plt.pie()","plt.bar()","plt.line()"],
+      ans: 2,
+      exp: "plt.bar() draws a vertical bar chart. For horizontal bars, plt.barh() is used."
+    },
+    {
+      q: "The correct function to create a scatter plot:",
+      opts: ["plt.scatter()","plt.dots()","plt.point()","plt.spot()"],
+      ans: 0,
+      exp: "plt.scatter() creates a scatter plot showing the relationship between two variables as individual data points."
+    },
+    {
+      q: "To save a graph as a file, use:",
+      opts: ["plt.save()","plt.export()","plt.savefig()","plt.write()"],
+      ans: 2,
+      exp: "plt.savefig('file.png') saves the plot to a file in formats like PNG, PDF, or SVG. It must be called before plt.show()."
+    },
+    {
+      q: "To draw multiple plots in one window, which method is used?",
+      opts: ["plt.subplot()","plt.multiplot()","plt.grid_plot()","plt.many()"],
+      ans: 0,
+      exp: "plt.subplot(rows, cols, index) divides the figure into a grid, allowing separate plots in each cell."
+    },
+    {
+      q: "To add a legend to a graph, use:",
+      opts: ["plt.info()","plt.key()","plt.legend()","plt.label()"],
+      ans: 2,
+      exp: "plt.legend() adds a legend box showing the names of lines or elements in the plot. It works together with the label parameter."
+    }
+  ],
+  ru: [
+    {
+      q: "Каков стандартный способ импорта Matplotlib?",
+      opts: ["import matplotlib","import matplotlib.pyplot as plt","from matplotlib import *","import plt from matplotlib"],
+      ans: 1,
+      exp: "Наиболее распространённый и рекомендуемый способ — import matplotlib.pyplot as plt. Это даёт удобный доступ ко всем функциям через псевдоним plt."
+    },
+    {
+      q: "Какая функция используется для построения линейного графика?",
+      opts: ["plt.bar()","plt.scatter()","plt.plot()","plt.hist()"],
+      ans: 2,
+      exp: "plt.plot() используется для построения линейных графиков. Функция соединяет точки данных вдоль обеих осей линией."
+    },
+    {
+      q: "Какая команда нужна для отображения графика на экране?",
+      opts: ["plt.render()","plt.display()","plt.show()","plt.draw()"],
+      ans: 2,
+      exp: "plt.show() выводит все созданные графики в текущем окне. В Jupyter Notebook графики могут отображаться и без этой команды."
+    },
+    {
+      q: "Для добавления подписи оси X используется:",
+      opts: ["plt.label_x()","plt.xlabel()","plt.set_x()","plt.axis_label('x')"],
+      ans: 1,
+      exp: "plt.xlabel() добавляет текстовую подпись к оси X. Аналогично plt.ylabel() — для оси Y."
+    },
+    {
+      q: "Правильная команда для добавления заголовка графика:",
+      opts: ["plt.head()","plt.title()","plt.name()","plt.caption()"],
+      ans: 1,
+      exp: "plt.title() добавляет заголовок в верхнюю часть графика. Можно также настраивать параметры шрифта и цвета."
+    },
+    {
+      q: "Какая функция используется для построения столбчатой диаграммы?",
+      opts: ["plt.plot()","plt.pie()","plt.bar()","plt.line()"],
+      ans: 2,
+      exp: "plt.bar() строит вертикальную столбчатую диаграмму. Для горизонтальных столбцов используется plt.barh()."
+    },
+    {
+      q: "Правильная функция для создания точечного графика (scatter plot):",
+      opts: ["plt.scatter()","plt.dots()","plt.point()","plt.spot()"],
+      ans: 0,
+      exp: "plt.scatter() создаёт точечный график, показывающий взаимосвязь между двумя переменными в виде отдельных точек."
+    },
+    {
+      q: "Для сохранения графика в файл используется:",
+      opts: ["plt.save()","plt.export()","plt.savefig()","plt.write()"],
+      ans: 2,
+      exp: "plt.savefig('file.png') сохраняет график в файл форматов PNG, PDF, SVG и др. Должна вызываться до plt.show()."
+    },
+    {
+      q: "Для рисования нескольких графиков в одном окне используется:",
+      opts: ["plt.subplot()","plt.multiplot()","plt.grid_plot()","plt.many()"],
+      ans: 0,
+      exp: "plt.subplot(строки, столбцы, индекс) делит окно на ячейки, позволяя рисовать отдельные графики в каждой из них."
+    },
+    {
+      q: "Для добавления легенды на график используется:",
+      opts: ["plt.info()","plt.key()","plt.legend()","plt.label()"],
+      ans: 2,
+      exp: "plt.legend() добавляет блок легенды, показывающий названия линий или элементов графика. Используется вместе с параметром label."
+    }
+  ]
+};
+
+// ===== STATE =====
+let lang = 'uz';
+let currentQ = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let timeLeft = 30;
+let totalTime = 0;
+let timeTracker = null;
+let studentName = '';
+let studentGroup = '';
+let questions = [];
+
+function t(key, ...args) {
+  const val = T[lang][key];
+  if(typeof val === 'function') return val(...args);
+  return val || key;
+}
+
+// ===== LANG =====
+function selectLang(l, btn) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function goToRegister() {
+  show('regPanel');
+  hide('langPanel');
+  applyRegLang();
+}
+
+function applyRegLang() {
+  document.getElementById('regTitle').textContent = t('regTitle');
+  document.getElementById('regSub').textContent = t('regSub');
+  document.getElementById('regNameLabel').textContent = t('regNameLabel');
+  document.getElementById('regGroupLabel').textContent = t('regGroupLabel');
+  document.getElementById('regEmailLabel').textContent = t('regEmailLabel');
+  document.getElementById('regName').placeholder = t('regNamePh');
+  document.getElementById('regGroup').placeholder = t('regGroupPh');
+  document.getElementById('startBtnText').textContent = t('startBtnText');
+}
+
+// ===== REGISTER =====
+function startQuiz() {
+  const name = document.getElementById('regName').value.trim();
+  const group = document.getElementById('regGroup').value.trim();
+  if(!name) { document.getElementById('regName').focus(); return; }
+  studentName = name;
+  studentGroup = group || '—';
+  questions = QUESTIONS[lang];
+  currentQ = 0; score = 0; totalTime = 0;
+  show('quizPanel');
+  hide('regPanel');
+  buildDots();
+  renderQuestion();
+  startTimeTracker();
+}
+
+// ===== TIMER =====
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 30;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft <= 0) {
+      clearInterval(timerInterval);
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const circ = 182.2;
+  const offset = circ * (1 - timeLeft/30);
+  document.getElementById('timerArc').style.strokeDashoffset = offset;
+  document.getElementById('timerNum').textContent = timeLeft;
+  const ring = document.getElementById('timerRing');
+  if(timeLeft <= 8) ring.classList.add('timer-urgent');
+  else ring.classList.remove('timer-urgent');
+}
+
+function handleTimeout() {
+  if(answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  // Highlight correct
+  const btns = document.querySelectorAll('.option-btn');
+  btns[q.ans].classList.add('correct');
+  btns.forEach(b => b.disabled = true);
+  showExplanation(q.exp);
+  showNextBtn();
+}
+
+function startTimeTracker() {
+  clearInterval(timeTracker);
+  const start = Date.now();
+  timeTracker = setInterval(() => { totalTime = Math.round((Date.now()-start)/1000); }, 1000);
+}
+
+// ===== QUIZ =====
+function buildDots() {
+  const container = document.getElementById('progressDots');
+  container.innerHTML = '';
+  for(let i=0;i<10;i++) {
+    const d = document.createElement('div');
+    d.className = 'p-dot' + (i===0?' active':'');
+    d.id = 'dot'+i;
+    container.appendChild(d);
+  }
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('questionLabel').textContent = t('questionLabel');
+  document.getElementById('qNum').textContent = currentQ+1;
+  document.getElementById('questionTag').textContent = t('questionLabel')+' '+(currentQ+1<10?'0':'')+(currentQ+1);
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('progressBar').style.width = ((currentQ+1)/10*100)+'%';
+  document.getElementById('liveScore').textContent = score;
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span class="option-text">${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+
+  hide('explanationBox');
+  hide('nextBtn');
+  document.getElementById('nextBtnText').textContent = currentQ===9 ? t('finishBtnText') : t('nextBtnText');
+  document.getElementById('explanationLabel').textContent = t('explanationLabel');
+
+  updateDots();
+  startTimer();
+}
+
+function updateDots() {
+  for(let i=0;i<10;i++){
+    const d = document.getElementById('dot'+i);
+    d.className='p-dot';
+    if(i<currentQ) d.classList.add('done');
+    if(i===currentQ) d.classList.add('active');
+  }
+}
+
+function selectAnswer(idx) {
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns[idx].classList.add(idx===q.ans?'correct':'wrong');
+  if(idx!==q.ans) btns[q.ans].classList.add('correct');
+  btns.forEach(b=>b.disabled=true);
+  if(idx===q.ans) score++;
+  document.getElementById('liveScore').textContent = score;
+  showExplanation(q.exp);
+  showNextBtn();
+}
+
+function showExplanation(text) {
+  document.getElementById('explanationText').textContent = text;
+  show('explanationBox');
+}
+
+function showNextBtn() {
+  show('nextBtn');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if(currentQ>=10) { clearInterval(timeTracker); showResults(); }
+  else renderQuestion();
+}
+
+// ===== RESULTS =====
+function showResults() {
+  hide('quizPanel');
+  show('resultPanel');
+  const pct = Math.round(score/10*100);
+  const emojis = ['😢','😔','🙁','😐','🙂','😊','😁','🎉','🌟','🏆','🎓'];
+  document.getElementById('resultEmoji').textContent = emojis[score];
+  document.getElementById('resultTitle').textContent = t('resultTitle');
+  document.getElementById('resultSub').textContent = t('resultSub');
+  document.getElementById('statCorrectLbl').textContent = t('statCorrectLbl');
+  document.getElementById('statWrongLbl').textContent = t('statWrongLbl');
+  document.getElementById('statTimeLbl').textContent = t('statTimeLbl');
+  document.getElementById('statCorrect').textContent = score;
+  document.getElementById('statWrong').textContent = 10-score;
+  document.getElementById('statTime').textContent = totalTime+'s';
+  document.getElementById('certBtnText').textContent = t('certBtnText');
+  document.getElementById('restartBtnText').textContent = t('restartBtnText');
+
+  // Animate score ring
+  setTimeout(() => {
+    const circ = 427.3;
+    const offset = circ * (1 - score/10);
+    document.getElementById('scoreArc').style.strokeDashoffset = offset;
+  }, 300);
+
+  // Count up
+  let n=0;
+  const el = document.getElementById('scoreNum');
+  const interval = setInterval(()=>{
+    if(n>=score){clearInterval(interval);return;}
+    n++;el.textContent=n;
+  },100);
+}
+
+// ===== CERTIFICATE =====
+function getGrade(s) {
+  if(s>=9) return 'A+';
+  if(s>=8) return 'A';
+  if(s>=7) return 'B';
+  if(s>=5) return 'C';
+  return 'D';
+}
+
+function showCertificate() {
+  const pct = Math.round(score/10*100);
+  const grade = getGrade(score);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(lang==='uz'?'uz-UZ':lang==='ru'?'ru-RU':'en-US', {year:'numeric',month:'long',day:'numeric'});
+  const certId = 'CERT-'+now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+Math.random().toString(36).substr(2,6).toUpperCase();
+
+  document.getElementById('certIssuerText').textContent = t('certIssuerText');
+  document.getElementById('certMainTitle').innerHTML = t('certMainTitle').replace('\n','<br>');
+  document.getElementById('certSubtitleText').textContent = t('certSubtitleText');
+  document.getElementById('certPresentsText').textContent = t('certPresentsText');
+  document.getElementById('certStudentName').textContent = studentName;
+  document.getElementById('certDescText').innerHTML = t('certDescText', t('quizTitle'));
+  document.getElementById('certScoreVal').textContent = score+'/10';
+  document.getElementById('certScoreLbl').textContent = t('certScoreLbl');
+  document.getElementById('certPctVal').textContent = pct+'%';
+  document.getElementById('certPctLbl').textContent = t('certPctLbl');
+  document.getElementById('certGradeVal').textContent = grade;
+  document.getElementById('certGradeLbl').textContent = t('certGradeLbl');
+  document.getElementById('certRoleText').textContent = t('certRoleText');
+  document.getElementById('certDateText').textContent = dateStr;
+  document.getElementById('certStudentSign').textContent = studentName;
+  document.getElementById('certGroupText').textContent = studentGroup;
+  document.getElementById('certIdText').textContent = certId;
+  document.getElementById('downloadBtnText').textContent = t('downloadBtnText');
+  document.getElementById('closeBtnText').textContent = t('closeBtnText');
+
+  // QR Code
+  const qrEl = document.getElementById('qrcode');
+  qrEl.innerHTML = '';
+  new QRCode(qrEl, {
+    text: `${certId} | ${studentName} | ${score}/10 | ${pct}% | ${grade} | Matplotlib Quiz | Qadamova Zulayho`,
+    width: 90, height: 90,
+    colorDark: "#2D0A4E", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  document.getElementById('certOverlay').classList.add('show');
+}
+
+function closeCert() {
+  document.getElementById('certOverlay').classList.remove('show');
+}
+
+function downloadCert() {
+  const cert = document.getElementById('certificate');
+  html2canvas(cert, {
+    scale: 2, useCORS: true, backgroundColor: '#1a0533',
+    logging: false
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'Matplotlib_Certificate_'+studentName.replace(/\s+/g,'_')+'.png';
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  }).catch(()=>{
+    alert('Yuklab olishda xatolik yuz berdi. Iltimos, screenshot oling.');
+  });
+}
+
+function restartQuiz() {
+  hide('resultPanel');
+  show('langPanel');
+  currentQ=0; score=0; totalTime=0;
+}
+
+// ===== UTILS =====
+function show(id){ document.getElementById(id).classList.remove('hidden'); }
+function hide(id){ document.getElementById(id).classList.add('hidden'); }
+</script>
+</body>
+</html>
